@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dani Eldho - UI/UX Designer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&family=Montserrat:wght@600;700&family=IBM+Plex+Mono:wght@400&family=Space+Grotesk:wght@300;400;500;600;700&family=Poppins:wght@500;700&family=Inter:wght@500&family=Source+Serif+4:wght@700&family=Gelasio:wght@400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Navigation */
+        .navigation {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(820px, 90vw);
+            height: 70px;
+            background-color: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-item {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
+            font-weight: 400;
+            text-decoration: none;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item.active {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item:not(.active) {
+            color: #9c9c9c;
+        }
+
+        .nav-item:hover {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 120px 5% 80px;
+            gap: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 650px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(40px, 5vw, 70px);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: 3px;
+            color: #ffffff;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(227, 164, 21, 0.3);
+        }
+
+        .hero-subtitle {
+            font-family: 'Work Sans', sans-serif;
+            font-size: clamp(20px, 2.5vw, 30px);
+            font-weight: 500;
+            line-height: 1.6;
+            color: #b0b0b0;
+            margin-bottom: 40px;
+        }
+
+        .hero-image-container {
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-image {
+            width: clamp(300px, 30vw, 475px);
+            height: clamp(300px, 30vw, 443px);
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 50px rgba(227, 164, 21, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.05);
+        }
+
+        /* Floating animation */
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Background elements */
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .element-1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #e3a415 0%, #f0398c 100%);
+            top: 10%;
+            left: -100px;
+        }
+
+        .element-2 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #2a9d8f 0%, #264653 100%);
+            bottom: 10%;
+            right: -50px;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 120px 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(40px, 4vw, 60px);
+            font-weight: 700;
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(227, 164, 21, 0.3);
+        }
+
+        .section-subtitle {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 500;
+            text-align: center;
+            color: #b0b0b0;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Project Cards */
+        .projects-grid {
+            display: grid;
+            gap: 80px;
+            margin-bottom: 80px;
+        }
+
+        .project-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            padding: 40px 0;
+            background: rgba(30, 30, 30, 0.5);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            background: rgba(40, 40, 40, 0.5);
+        }
+
+        .project-card:nth-child(even) {
+            direction: rtl;
+        }
+
+        .project-card:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .project-info {
+            max-width: 500px;
+            padding: 0 20px;
+        }
+
+        .project-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(35px, 4vw, 60px);
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .project-subtitle {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            color: #b0b0b0;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .project-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .detail-item {
+            text-align: left;
+        }
+
+        .detail-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #e3a415;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .detail-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            color: #d8d6d6;
+        }
+
+        .project-images {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            position: relative;
+        }
+
+        .project-image {
+            width: 180px;
+            height: 380px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-image:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Desktop Projects */
+        .desktop-projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .desktop-project {
+            text-align: center;
+            position: relative;
+        }
+
+        .desktop-project-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(30px, 3vw, 45px);
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .project-monitor {
+            position: relative;
+            margin-bottom: 40px;
+            display: inline-block;
+            perspective: 1000px;
+        }
+
+        .monitor-screen {
+            width: 200%;
+            max-width: 500px;
+            height: 250px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(51,51,51,0.64) 50%, rgba(0,0,0,0.94) 100%);
+            border: 1px solid #333333;
+            border-radius: 17px;
+            padding: 15px;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .monitor-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .monitor-screen:hover .monitor-image {
+            transform: scale(1.05);
+        }
+
+        .monitor-stand {
+            width: 100px;
+            height: 20px;
+            background: linear-gradient(90deg, #333333 0%, rgba(51,51,51,0.12) 50%, rgba(51,51,51,0.83) 100%);
+            border-radius: 0 0 7px 7px;
+            margin: 10px auto;
+        }
+
+        .view-button {
+            background: transparent;
+            border: 2px solid;
+
+            border-radius: 25px;
+            padding: 12px 24px;
+            color: #4f4c4c;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .view-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e3a415 0%, #f0398c 100%);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .view-button:hover::before {
+            left: 0;
+        }
+
+        .view-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(227, 164, 21, 0.3);
+        }
+
+        /* About Section */
+        .about-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            padding: 120px 5%;
+            background: rgba(20, 20, 20, 0.5);
+            border-radius: 30px;
+            margin: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .about-image:hover {
+            transform: scale(1.03);
+        }
+
+        .about-content h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(40px, 4vw, 70px);
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .about-text {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.8;
+            color: #d8d6d6;
+            margin-bottom: 40px;
+        }
+
+        .skills-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .skills-grid {
+            display: flex;
+            gap: 40px;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            transform-style: preserve-3d;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px) rotateY(10deg);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-icon {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 10px rgba(227, 164, 21, 0.3));
+        }
+
+        .skill-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #828282;
+            text-align: center;
+            text-transform: capitalize;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+            padding: 120px 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(40px, 4vw, 70px);
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(227, 164, 21, 0.3);
+        }
+
+        .contact-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 500;
+            color: #b0b0b0;
+            margin-bottom: 20px;
+        }
+
+        .email-link {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 500;
+            color: #e3a415;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            position: relative;
+            padding: 10px 20px;
+        }
+
+        .email-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(135deg, #e3a415 0%, #f0398c 100%);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        .email-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .email-link:hover {
+            color: #f0398c;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 120px 5%;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            margin-top: 80px;
+            position: relative;
+        }
+
+        .thank-you-text {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(32px, 4vw, 64px);
+            font-weight: 500;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(227, 164, 21, 0.3);
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .project-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .project-card:nth-child(even) {
+                direction: ltr;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .desktop-projects {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navigation {
+                width: 95vw;
+                height: auto;
+                padding: 15px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .nav-item {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+
+            .hero-section {
+                padding: 140px 5% 60px;
+            }
+
+            .section {
+                padding: 80px 5%;
+            }
+
+            .project-details {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .project-images {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .skills-grid {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .desktop-projects {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navigation {
+                position: relative;
+                top: 0;
+                transform: none;
+                margin: 20px auto;
+            }
+
+            .hero-section {
+                padding: 40px 5%;
+            }
+
+            .project-images {
+                gap: 15px;
+            }
+
+            .project-image {
+                width: 140px;
+                height: 280px;
+            }
+
+            .skills-grid {
+                gap: 20px;
+            }
+
+            .skill-item {
+                padding: 15px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .loaded {
+            opacity: 1;
+        }
+        
+        /* Debug message */
+        .debug-message {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 255, 0, 0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-family: 'IBM Plex Mono', monospace;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body class="loading">
+    <div class="container">
+        <!-- Background elements -->
+        <div class="bg-element element-1"></div>
+        <div class="bg-element element-2"></div>
+
+        
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <a href="#home" class="nav-item active">Home</a>
+            <a href="#works" class="nav-item">Works</a>
+            <a href="#about" class="nav-item">About</a>
+            <a href="#contact" class="nav-item">Get In Touch</a>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+               <h1 class="hero-title">Hi, I'm Dani Eldho</h1>
+                <p class="hero-subtitle">Contact me here if you want to collaborate or check my work down below.</p>
+            </div>
+            <div class="hero-image-container">
+                <img src="../Dani/image/dani.jpg"alt="Dani Eldho Profile Picture" class="hero-image floating">
+            </div>
+        </section>
+
+        <!-- Selected Work Section -->
+        <section id="works" class="section">
+            <h2 class="section-title">Selected Work</h2>
+            <p class="section-subtitle">A curated selection of my recent projects in UX research, UI design, and product strategy.</p>
+
+            <!-- Mobile App Section -->
+            <div class="section">
+                <h3 class="section-title">Mobile App</h3>
+                
+                <div class="projects-grid">
+                    <!-- Furniture Mobile App -->
+                    <div class="project-card">
+                        <div class="project-info">
+                            <h4 class="project-title">Furniture Mobile App</h4>
+                            <p class="project-subtitle">Furniture Mobile App – Redefining Online Furniture Shopping with Smart UX</p>
+                            
+                            <div class="project-overview">
+                                <h5 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #ffffff; margin-bottom: 15px;">Overview</h5>
+                                <p style="color: #d8d6d6; margin-bottom: 20px;">This Furniture Mobile App was a self-initiated portfolio project to improve online furniture shopping. The goal was to enhance user experience with AR visualization, intuitive filtering, and a seamless checkout process.</p>
+                                
+                                <h5 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #ffffff; margin-bottom: 15px;">Goal</h5>
+                                <p style="color: #d8d6d6;">The main objective of this Furniture Mobile App project was to enhance the online furniture shopping experience by addressing key user pain points, such as poor product visualization, difficult navigation, and a complex checkout process.</p>
+                            </div>
+
+                            <div class="project-details">
+                                <div class="detail-item">
+                                    <div class="detail-title">Timeline</div>
+                                    <div class="detail-text">Sep 2024 (4 weeks)</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-title">Role</div>
+                                    <div class="detail-text">Lead UX & UI designer</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-title">Tools</div>
+                                    <div class="detail-text">Figma</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-images">
+                            <img src="../Dani/image/iPhone 14 & 15 Pro - 21 (1).png" alt="Furniture App Screenshot 1" class="project-image">
+                            <img src="../Dani/image/iPhone 14 & 15 Pro - 15 (3).png" alt="Furniture App Screenshot 2" class="project-image">
+                        </div>
+                    </div>
+
+                    <!-- Driver Hire Mobile App -->
+                    <div class="project-card">
+                        <div class="project-info">
+                            <h4 class="project-title">Driver Hire Mobile App</h4>
+                            <p class="project-subtitle">Keep your journeys smooth and stress-free by booking trusted, professional drivers through our app—your reliable partner for safe and hassle-free travel.</p>
+                            
+                            <div class="project-overview">
+                                <h5 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #ffffff; margin-bottom: 15px;">Overview</h5>
+                                <p style="color: #d8d6d6; margin-bottom: 20px;">Baaron is an on-demand mobile application designed to streamline the process of hiring professional drivers for both personal and business needs. The app connects users with a vetted network of drivers, offers real-time tracking, and includes transparent pricing and in-app communication.</p>
+                                
+                                <h5 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #ffffff; margin-bottom: 15px;">Goal</h5>
+                                <p style="color: #d8d6d6;">The goal of a driver hire app is to connect users with professional drivers for various transportation needs. It serves both customers looking to hire a driver and drivers seeking job opportunities.</p>
+                            </div>
+
+                            <div class="project-details">
+                                <div class="detail-item">
+                                    <div class="detail-title">Timeline</div>
+                                    <div class="detail-text">Jan 2025 (5 weeks)</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-title">Role</div>
+                                    <div class="detail-text">Lead UX & UI designer</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-title">Tools</div>
+                                    <div class="detail-text">Figma</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-images">
+                            <img src="../Dani/image/iPhone 14 & 15 Pro - 2.png" alt="Driver App Screenshot 1" class="project-image">
+                            <img src="../Dani/image/iPhone 14 & 15 Pro - 33.png" alt="Driver App Screenshot 2" class="project-image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop Section -->
+            <div class="section">
+                <h3 class="section-title">Desktop</h3>
+                
+                <div class="desktop-projects">
+                    <!-- HR Dashboard -->
+                    <div class="desktop-project">
+                        <h4 class="desktop-project-title">HR Dashboard</h4>
+                        <div class="project-monitor">
+                            <div class="monitor-screen">
+                                <img src="../Dani/image/dash board.png" alt="HR Dashboard Screenshot" class="monitor-image">
+                            </div>
+                            <div class="monitor-stand"></div>
+                        </div>
+                        <button class="view-button" onclick="viewProject('hr-dashboard')">
+                            <a href="https://www.figma.com/proto/NFvFQTYDtomigpZy5EZYbc/dashboard?node-id=27-2&t=BcCV7czTX20GwIsl-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1">View Project</a>
+                        </button>
+                    </div>
+
+                    <!-- Live Stream Website -->
+                    <div class="desktop-project">
+                        <h4 class="desktop-project-title">Live Stream Website<br><small style="font-size: 0.6em; color: #727272;"></small></h4>
+                        <div class="project-monitor">
+                            <div class="monitor-screen">
+                                <img src="../Dani/image/web.png" alt="Live Stream Website" class="monitor-image">
+                            </div>
+                            <div class="monitor-stand"></div>
+                        </div>
+                        <button class="view-button" onclick="viewProject('Live Stream Website')">
+                            <a href="c:\Users\danik\OneDrive\Pictures\Screenshots\Screenshot 2025-04-10 144548.png">View Project</a>
+                        </button>
+                    </div>
+
+                    <!-- IT Firm Website -->
+                    <div class="desktop-project">
+                        <h4 class="desktop-project-title">IT Firm Website<br><small style="font-size: 0.6em; color: #727272;">(Desktop, Tablet, Mobile View)</small></h4>
+                        <div class="project-monitor">
+                            <div class="monitor-screen">
+                                <img src="../Dani/image/123.png" alt="IT Firm Website Screenshot" class="monitor-image">
+                            </div>
+                            <div class="monitor-stand"></div>
+                        </div>
+                        <button class="view-button" onclick="viewProject('it-firm')">
+                            <a href="https://www.figma.com/design/frX3sRZhX00E1MFCRqxysV/Untitled?node-id=0-1&t=ixHrtAu3SDUNWezs-1">View Project</a>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->  
+        <section id="about" class="about-section">
+             <img src="../Dani/image/dani.jpg" alt="Dani Eldho About Image" class="about-image">
+            <div class="about-content">
+                <h2>About</h2>
+                <p class="about-text">"Hi, I'm Dani Eldho, a UI/UX designer with a BCA background, passionate about creating user-friendly digital experiences. I specialize in wireframing, prototyping, and user research, using tools like Figma to bring ideas to life. Currently, I'm working on a driver hire app and my portfolio, always eager to learn and improve. Excited to connect and collaborate!"</p>
+                
+                <h3 class="skills-title">Software Skills</h3>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <img src="../Dani/image/download (14).jpeg" alt="Canva Logo" class="skill-icon">
+                        <span class="skill-name">Canva</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="../Dani/image/Adobe_XD_CC_icon.svg" alt="Adobe XD Logo" class="skill-icon">
+                        <span class="skill-name">Adobe XD</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="../Dani/image/Figma-logo.svg" alt="Figma Logo" class="skill-icon">
+                        <span class="skill-name">Figma</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Get in Touch -->
+        <section id="contact" class="contact-section">
+            <h2 class="contact-title">Get in Touch</h2>
+            <p class="contact-text">Contact me here if you want to collaborate</p>
+            <a href="mailto:danieldho446@gmail.com" class="email-link">danieldho446@gmail.com</a>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <h2 class="thank-you-text">Thank you for visiting</h2>
+        </footer>
+    </div>
+
+
+    <script>
+        // Initialize GSAP and ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Loading Animation
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.body.classList.remove('loading');
+                document.body.classList.add('loaded');
+                
+                // Create floating particles
+                createParticles();
+                
+                // Run animations after page load
+                initAnimations();
+            }, 300);
+        });
+
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('section');
+            
+            // Smooth scrolling on nav click
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all items
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    
+                    // Get target section
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    // Smooth scroll to section
+                    if(targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+
+        // Animation initialization
+        function initAnimations() {
+            // Hero section animations
+            gsap.from('.hero-title', {
+                duration: 1.2,
+                y: 50,
+                opacity: 0,
+                ease: "power3.out",
+                delay: 0.3
+            });
+            
+            gsap.from('.hero-subtitle', {
+                duration: 1.2,
+                y: 30,
+                opacity: 0,
+                ease: "power3.out",
+                delay: 0.6
+            });
+            
+            gsap.from('.hero-image', {
+                duration: 1.2,
+                x: 50,
+                opacity: 0,
+                scale: 0.8,
+                ease: "back.out(1.7)",
+                delay: 0.9
+            });
+            
+            // Background elements animation
+            gsap.to('.element-1', {
+                duration: 20,
+                x: 200,
+                y: 100,
+                rotation: 360,
+                repeat: -1,
+                ease: "none",
+                yoyo: true
+            });
+            
+            gsap.to('.element-2', {
+                duration: 15,
+                x: -100,
+                y: -80,
+                rotation: -360,
+                repeat: -1,
+                ease: "none",
+                yoyo: true
+            });
+            
+            // Section title animations
+            gsap.utils.toArray('.section-title').forEach(title => {
+                gsap.from(title, {
+                    scrollTrigger: {
+                        trigger: title,
+                        start: "top 80%",
+                        toggleActions: "play none none none"
+                    },
+                    duration: 1,
+                    y: 50,
+                    opacity: 0,
+                    ease: "power3.out"
+                });
+            });
+            
+            gsap.utils.toArray('.section-subtitle').forEach(subtitle => {
+                gsap.from(subtitle, {
+                    scrollTrigger: {
+                        trigger: subtitle,
+                        start: "top 85%",
+                        toggleActions: "play none none none"
+                    },
+                    duration: 1,
+                    y: 30,
+                    opacity: 0,
+                    ease: "power3.out",
+                    delay: 0.2
+                });
+            });
+            
+            // Project card animations
+            gsap.utils.toArray('.project-card').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 85%",
+                        toggleActions: "play none none none"
+                    },
+                    duration: 1,
+                    y: 80,
+                    opacity: 0,
+                    ease: "power3.out",
+                    delay: i * 0.15
+                });
+            });
+            
+            // Project image animations
+            gsap.utils.toArray('.project-image').forEach((img, i) => {
+                gsap.from(img, {
+                    scrollTrigger: {
+                        trigger: img,
+                        start: "top 90%",
+                        toggleActions: "play none none none"
+                    },
+                    duration: 0.8,
+                    y: 50,
+                    opacity: 0,
+                    rotation: i % 2 === 0 ? -5 : 5,
+                    ease: "back.out(1.7)",
+                    delay: i * 0.1
+                });
+            });
+            
+            // Desktop project animations
+            gsap.utils.toArray('.desktop-project').forEach((project, i) => {
+                gsap.from(project, {
+                    scrollTrigger: {
+                        trigger: project,
+                        start: "top 85%",
+                        toggleActions: "play none none none"
+                    },
+                    duration: 1,
+                    y: 60,
+                    opacity: 0,
+                    scale: 0.9,
+                    ease: "power3.out",
+                    delay: i * 0.2
+                });
+            });
+            
+            // About section animations
+            gsap.from('.about-image', {
+                scrollTrigger: {
+                    trigger: '.about-section',
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                },
+                duration: 1.2,
+                x: -100,
+                opacity: 0,
+                ease: "power3.out"
+            });
+            
+            gsap.from('.about-content', {
+                scrollTrigger: {
+                    trigger: '.about-section',
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                },
+                duration: 1.2,
+                x: 100,
+                opacity: 0,
+                ease: "power3.out",
+                delay: 0.2
+            });
+            
+            // Skill item animations
+            gsap.utils.toArray('.skill-item').forEach((skill, i) => {
+                gsap.from(skill, {
+                    scrollTrigger: {
+                        trigger: skill,
+                        start: "top 90%",
+                        toggleActions: "play none none none"
+                    },
+                    duration: 0.8,
+                    y: 30,
+                    opacity: 0,
+                    rotationY: -30,
+                    ease: "back.out(1.7)",
+                    delay: i * 0.15
+                });
+            });
+            
+            // Contact section animation
+            gsap.from('.contact-title', {
+                scrollTrigger: {
+                    trigger: '.contact-section',
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                },
+                duration: 1,
+                y: 50,
+                opacity: 0,
+                ease: "power3.out"
+            });
+            
+            gsap.from('.contact-text', {
+                scrollTrigger: {
+                    trigger: '.contact-section',
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                },
+                duration: 1,
+                y: 40,
+                opacity: 0,
+                ease: "power3.out",
+                delay: 0.2
+            });
+            
+            gsap.from('.email-link', {
+                scrollTrigger: {
+                    trigger: '.contact-section',
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                },
+                duration: 1,
+                y: 30,
+                opacity: 0,
+                ease: "power3.out",
+                delay: 0.4
+            });
+            
+            // Footer animation
+            gsap.from('.thank-you-text', {
+                scrollTrigger: {
+                    trigger: '.footer',
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                },
+                duration: 1.2,
+                y: 60,
+                opacity: 0,
+                scale: 0.9,
+                ease: "power3.out"
+            });
+        }
+
+        // View project function
+        function viewProject(projectId) {
+            // Create a modal effect
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 3000;
+                backdrop-filter: blur(10px);
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            `;
+            
+            const content = document.createElement('div');
+            content.style.cssText = `
+                background: #1a1a1a;
+                padding: 40px;
+                border-radius: 20px;
+                max-width: 800px;
+                width: 90%;
+                text-align: center;
+                position: relative;
+                transform: scale(0.9);
+                opacity: 0;
+                transition: all 0.3s ease;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            `;
+            
+            content.innerHTML = `
+                <h2 style="font-family: 'Montserrat', sans-serif; font-size: 2.5rem; margin-bottom: 20px; color: #e3a415;">${projectId.replace(/-/g, ' ').toUpperCase()} Project</h2>
+                <p style="margin-bottom: 30px; font-size: 1.1rem; line-height: 1.6;">This would display detailed information about the project in a real implementation. The modal would contain case study details, images, and interactive elements.</p>
+                <button id="close-modal" style="background: linear-gradient(135deg, #e3a415 0%, #f0398c 100%); border: none; padding: 12px 30px; border-radius: 30px; color: white; font-weight: 600; font-size: 1rem; cursor: pointer; transition: transform 0.3s ease;">Close Preview</button>
+            `;
+            
+            modal.appendChild(content);
+            document.body.appendChild(modal);
+            
+            // Animate modal in
+            gsap.to(modal, { opacity: 1, duration: 0.3 });
+            gsap.to(content, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" });
+            
+            // Close modal functionality
+            document.getElementById('close-modal').addEventListener('click', () => {
+                gsap.to(content, { opacity: 0, scale: 0.9, duration: 0.3 });
+                gsap.to(modal, { 
+                    opacity: 0, 
+                    duration: 0.3, 
+                    onComplete: () => modal.remove() 
+                });
+            });
+        }
+
+        // Create floating particles
+        function createParticles() {
+            const container = document.querySelector('.container');
+            const colors = ['#e3a415', '#f0398c', '#2a9d8f', '#ffffff'];
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random properties
+                const size = Math.random() * 10 + 2;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.background = color;
+                particle.style.top = `${posY}%`;
+                particle.style.left = `${posX}%`;
+                
+                container.appendChild(particle);
+                
+                // Animate particles
+                gsap.to(particle, {
+                    x: `+=${(Math.random() - 0.5) * 100}`,
+                    y: `+=${(Math.random() - 0.5) * 100}`,
+                    duration: Math.random() * 10 + 10,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "sine.inOut"
+                });
+            }
+        }
+    </script>
+</body>
+</html>
